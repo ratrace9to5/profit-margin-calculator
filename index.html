@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profit Margin Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 1.4rem; }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    small { font-weight: normal; color: #666; }
+    input { width: 100%; padding: 8px; font-size: 1rem; margin-top: 4px; box-sizing: border-box; }
+    #result { margin-top: 24px; padding: 16px; border-radius: 8px; background: #f3f3f3; line-height: 1.8; }
+    .profit { color: #1a7f37; font-weight: 700; }
+    .loss { color: #c62828; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Profit Margin Calculator</h1>
+
+  <label>Selling price <input id="price" type="number" min="0" step="0.01" value="30"></label>
+  <label>Product cost <input id="cost" type="number" min="0" step="0.01" value="8"></label>
+  <label>Shipping cost <input id="shipping" type="number" min="0" step="0.01" value="4"></label>
+  <label>Platform fee % <small>(e.g. 15 for 15% of the selling price)</small>
+    <input id="feePct" type="number" min="0" step="0.1" value="15"></label>
+  <label>Platform fixed fee per order <small>(e.g. 0.30)</small>
+    <input id="feeFixed" type="number" min="0" step="0.01" value="0.30"></label>
+
+  <div id="result"></div>
+
+  <script>
+    // The maths. Kept separate from the page so it is easy to test.
+    function calculate(price, cost, shipping, feePct, feeFixed) {
+      const fees = price * (feePct / 100) + feeFixed;
+      const totalCosts = cost + shipping + fees;
+      const profit = price - totalCosts;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+      return { fees, totalCosts, profit, margin };
+    }
+
+    function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+    function money(x) { return x.toFixed(2); }
+
+    function update() {
+      const r = calculate(num('price'), num('cost'), num('shipping'), num('feePct'), num('feeFixed'));
+      const cls = r.profit >= 0 ? 'profit' : 'loss';
+      document.getElementById('result').innerHTML =
+        'Platform fees: ' + money(r.fees) + '<br>' +
+        'Total costs: ' + money(r.totalCosts) + '<br>' +
+        'Profit per sale: <span class="' + cls + '">' + money(r.profit) + '</span><br>' +
+        'Profit margin: <span class="' + cls + '">' + r.margin.toFixed(1) + '%</span>';
+    }
+
+    // Recalculate every time any box changes.
+    document.querySelectorAll('input').forEach(el => el.addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>
