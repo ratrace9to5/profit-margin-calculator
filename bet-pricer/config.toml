@@ -1,0 +1,23 @@
+# Your settings. Anything left out uses the default in pricer/config.py.
+
+commission = 0.02          # 2% on net winnings
+bankroll = 0               # SET THIS to your betting bankroll (0 = stake shown as % only)
+currency = "£"
+kelly_fraction = 0.25      # quarter Kelly
+max_stake_pct = 0.02       # never more than 2% of bankroll
+
+threshold_single = 0.02    # EV needed when the exact selection has a reference market
+threshold_combo = 0.05     # EV needed when a model or multi-match combination is involved
+
+timezone = "Europe/London" # naive times are read in this zone; reports print in it
+stale_minutes = 60
+stale_minutes_near_ko = 15
+near_ko_window_minutes = 120
+lineups_minutes_before_ko = 60
+
+sharp_max_overround = 0.05
+
+# Dixon-Coles rho is fitted to the reference prices every time (BTTS prices make the fit much firmer).
+# These alternative values are also tested; any that still fit the market within 1pp
+# set the uncertainty band, and the decision uses the worst case.
+rho_sweep = [-0.20, -0.15, -0.10, -0.05, 0.0]

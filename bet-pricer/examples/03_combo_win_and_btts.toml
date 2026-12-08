@@ -1,0 +1,20 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# BTTS prices supplied, so rho is FITTED rather than assumed.
+# Note how differently this prices if you multiply the legs (negative correlation).
+bookmaker = "Smarkets"
+wording   = "Liverpool to win and both teams to score"
+odds      = 3.75
+max_stake = 10
+home = "Liverpool"
+away = "Aston Villa"
+competition = "Premier League"
+kickoff = 2026-12-13T20:00:00Z
+legs = ["home_win", "btts_yes"]
+
+[reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:10:00Z
+match_odds = { home = 1.68, draw = 4.30, away = 5.10 }
+totals     = [ { line = 2.5, over = 1.66, under = 2.36 },
+               { line = 3.5, over = 2.62, under = 1.53 } ]
+btts       = { yes = 1.72, no = 2.18 }

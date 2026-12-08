@@ -1,0 +1,20 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Closing version of bet 02 (Matchbook @ 3.40): same bet, reference re-taken at 17:29, just before kick-off.
+# Used with:  python -m pricer settle <id> --closing-file examples/02_closing.toml
+
+[[bets]]
+bookmaker = "Matchbook"
+wording   = "Arsenal to win and over 2.5 goals"
+odds      = 3.40
+max_stake = 20
+home = "Arsenal"
+away = "Chelsea"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["home_win", "over_2.5"]
+[bets.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T17:29:00Z
+match_odds = { home = 1.90, draw = 3.85, away = 4.30 }
+totals     = [ { line = 2.5, over = 1.80, under = 2.11 } ]
+

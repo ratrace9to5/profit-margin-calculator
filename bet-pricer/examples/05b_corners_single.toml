@@ -1,0 +1,17 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Corners as a SINGLE market with both sides quoted -> priceable by margin removal.
+bookmaker = "Smarkets"
+wording   = "Over 9.5 corners in Man City v Brentford"
+odds      = 1.90
+home = "Man City"
+away = "Brentford"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = [ { type = "market", market = "Total corners 9.5", selection = "over" } ]
+
+[reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:00:00Z
+[reference.markets."Total corners 9.5"]
+over  = 1.72
+under = 2.12

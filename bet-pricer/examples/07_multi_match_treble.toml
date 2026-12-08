@@ -1,0 +1,36 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Three different matches: independent, so probabilities multiply. Treated as a combo (5% threshold).
+bookmaker = "Smarkets"
+wording   = "Arsenal, Liverpool and Man City all to win"
+odds      = 4.50
+max_stake = 10
+
+[[matches]]
+home = "Arsenal"
+away = "Chelsea"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["home_win"]
+[matches.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:05:00Z
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }
+
+[[matches]]
+home = "Liverpool"
+away = "Aston Villa"
+kickoff = 2026-12-13T20:00:00Z
+legs = ["home_win"]
+[matches.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:10:00Z
+match_odds = { home = 1.68, draw = 4.30, away = 5.10 }
+
+[[matches]]
+home = "Man City"
+away = "Brentford"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["home_win"]
+[matches.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:00:00Z
+match_odds = { home = 1.30, draw = 6.25, away = 10.50 }

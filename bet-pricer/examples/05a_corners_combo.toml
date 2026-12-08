@@ -1,0 +1,20 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Corners + result in the same match. Even WITH a corners reference this is CANNOT PRICE:
+# corners and the scoreline are correlated and there's no joint model.
+bookmaker = "Smarkets"
+wording   = "Man City to win and over 9.5 corners"
+odds      = 2.60
+home = "Man City"
+away = "Brentford"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = [ "home_win", { type = "market", market = "Total corners 9.5", selection = "over" } ]
+
+[reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:00:00Z
+match_odds = { home = 1.30, draw = 6.25, away = 10.50 }
+totals     = [ { line = 2.5, over = 1.55, under = 2.55 } ]
+[reference.markets."Total corners 9.5"]
+over  = 1.72
+under = 2.12

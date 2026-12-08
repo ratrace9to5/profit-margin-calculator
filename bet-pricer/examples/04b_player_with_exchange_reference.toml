@@ -1,0 +1,19 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Same bet, now with an exchange back/lay on Saka to score -> priced via goal-share model.
+bookmaker = "Matchbook"
+wording   = "Saka to score and Arsenal to win"
+odds      = 4.50
+max_stake = 10
+home = "Arsenal"
+away = "Chelsea"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = [ { type = "player_anytime", player = "Saka", team = "home" }, "home_win" ]
+
+[reference]
+source    = "Sharp book 1X2/OU + exchange player market (illustrative)"
+timestamp = 2026-12-13T15:05:00Z
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }
+totals     = [ { line = 2.5, over = 1.87, under = 2.03 } ]
+[reference.players.Saka]
+yes = { back = 2.86, lay = 2.96 }

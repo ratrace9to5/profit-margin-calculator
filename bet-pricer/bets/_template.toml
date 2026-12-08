@@ -1,0 +1,45 @@
+# Copy this file for each bet:  cp bets/_template.toml bets/2026-12-13_ars-che_win-over.toml
+# Then:  python -m pricer price bets/2026-12-13_ars-che_win-over.toml
+#
+# Times: ISO 8601 with a time zone, e.g. 2026-12-13T17:30:00Z or 2026-12-13T17:30:00+00:00.
+# Times without a zone are read as config.toml's timezone (and flagged).
+# Odds: decimal. Exchange prices can be written as { back = 2.86, lay = 2.96 }.
+
+bookmaker = "Smarkets"                        # or "Matchbook"
+wording   = "Arsenal to win and over 2.5 goals"   # EXACTLY as the offer is worded
+odds      = 3.40                              # the enhanced price
+max_stake = 20                                # offer's max stake, if any (delete line if none)
+notes     = ""
+
+home        = "Arsenal"                       # names must match how the wording names them
+away        = "Chelsea"
+competition = "Premier League"
+kickoff     = 2026-12-13T17:30:00Z
+legs = ["home_win", "over_2.5"]
+# Leg codes: home_win draw away_win | home_or_draw away_or_draw home_or_away | over_2.5 under_2.5
+#            btts_yes btts_no | home_over_1.5 away_under_0.5 | home_clean_sheet away_clean_sheet
+#            home_win_to_nil away_win_to_nil | home_ah_-1.5 away_ah_+1.5 | cs_2-1
+#   player:  { type = "player_anytime", player = "Saka", team = "home" }
+#   other:   { type = "market", market = "Total corners 9.5", selection = "over" }
+
+[reference]
+source    = "Pinnacle"                        # where the sharp prices came from
+timestamp = 2026-12-13T15:05:00Z              # WHEN you took them
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }      # all three outcomes
+totals     = [ { line = 2.5, over = 1.87, under = 2.03 } ]  # add more lines if you have them
+# Optional, but it all improves the model:
+# btts           = { yes = 1.80, no = 2.05 }                # lets the model fit rho properly
+# asian_handicap = [ { line = -0.5, home = 1.95, away = 1.95 } ]   # line = home team's handicap
+#
+# [reference.players.Saka]
+# yes = { back = 2.86, lay = 2.96 }           # exchange back/lay, or  yes = 2.75, no = 1.47
+# # yes = 2.80 alone needs:  assumed_margin_pct = 6   (and you'll get LOW confidence)
+#
+# [reference.markets."Total corners 9.5"]
+# over  = 1.72
+# under = 2.12
+
+# Several matches (accas/trebles): instead of home/away/kickoff/legs/[reference] above, use
+#   [[matches]]  home = .. away = .. kickoff = .. legs = [..]
+#   [matches.reference]  source = .. timestamp = .. match_odds = {..}
+# once per match (see examples/07_multi_match_treble.toml).

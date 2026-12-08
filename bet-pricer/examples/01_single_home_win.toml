@@ -1,0 +1,33 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Two single-market bets in one file ([[bets]]): one value, one not.
+
+[[bets]]
+bookmaker = "Smarkets"
+wording   = "Arsenal to win"
+odds      = 2.30
+max_stake = 25
+home = "Arsenal"
+away = "Chelsea"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["home_win"]
+[bets.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:05:00Z
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }
+totals     = [ { line = 2.5, over = 1.87, under = 2.03 } ]
+
+[[bets]]
+bookmaker = "Smarkets"
+wording   = "Chelsea to win"
+odds      = 4.20
+max_stake = 25
+home = "Arsenal"
+away = "Chelsea"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["away_win"]
+[bets.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:05:00Z
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }

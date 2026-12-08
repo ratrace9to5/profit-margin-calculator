@@ -1,0 +1,18 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Same bet as 02, priced at 16:35, 55 min before kick-off. The reference is from 16:25 (10 min old),
+# but team news landed ~16:30, after it -> STALE.
+bookmaker = "Matchbook"
+wording   = "Arsenal to win and over 2.5 goals"
+odds      = 3.40
+max_stake = 20
+home = "Arsenal"
+away = "Chelsea"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["home_win", "over_2.5"]
+
+[reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T16:25:00Z
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }
+totals     = [ { line = 2.5, over = 1.87, under = 2.03 } ]

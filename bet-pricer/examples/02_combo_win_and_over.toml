@@ -1,0 +1,35 @@
+# WORKED EXAMPLE: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA.
+# Same-match combo: win + over 2.5 are positively correlated. Dixon-Coles joint, not multiplication.
+# The same boost on two exchanges: 3.40 passes on the conservative estimate, 3.35 only on the central one.
+
+[[bets]]
+bookmaker = "Matchbook"
+wording   = "Arsenal to win and over 2.5 goals"
+odds      = 3.40
+max_stake = 20
+home = "Arsenal"
+away = "Chelsea"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["home_win", "over_2.5"]
+[bets.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:05:00Z
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }
+totals     = [ { line = 2.5, over = 1.87, under = 2.03 } ]
+
+[[bets]]
+bookmaker = "Smarkets"
+wording   = "Arsenal to win and over 2.5 goals"
+odds      = 3.35
+max_stake = 20
+home = "Arsenal"
+away = "Chelsea"
+competition = "Premier League"
+kickoff = 2026-12-13T17:30:00Z
+legs = ["home_win", "over_2.5"]
+[bets.reference]
+source    = "Sharp book (illustrative)"
+timestamp = 2026-12-13T15:05:00Z
+match_odds = { home = 1.95, draw = 3.80, away = 4.10 }
+totals     = [ { line = 2.5, over = 1.87, under = 2.03 } ]

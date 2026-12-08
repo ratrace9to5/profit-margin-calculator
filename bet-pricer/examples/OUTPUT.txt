@@ -1,0 +1,525 @@
+WORKED EXAMPLES: ILLUSTRATIVE PRICES ONLY, NOT REAL MARKET DATA. Bankroll 1,000 (illustrative).
+
+$ python -m pricer price examples/01_single_home_win.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0001  Arsenal v Chelsea
+Offer      Smarkets: "Arsenal to win" @ 2.3  (max stake £25)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Arsenal v Chelsea [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Arsenal win: Arsenal score more goals than Chelsea after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+
+REFERENCE
+  Arsenal v Chelsea: Sharp book (illustrative) @ Sun 13 Dec 2026 15:05 GMT (15 min old)
+    1X2: home 1.95  draw 3.8  away 4.1  (overround +2.0%) -> fair [power] home
+      50.6%  draw 25.6%  away 23.7%
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              50.62%       50.28%
+  Fair odds                  1.98         1.99
+  Break-even odds            2.00         2.01   (EV = 0 after 2% commission)
+  EV at 2.3               +15.12%      +14.34%   (threshold 2%, single market)
+  Min odds to BET                         2.05
+  Stake                  2.00% of bankroll -> £20.00
+      (0.25 Kelly = 2.81% of bankroll; capped at 2%)
+------------------------------------------------------------------------------
+DECISION   BET    Confidence: HIGH
+           Conservative EV +14.3% clears the 2% threshold.
+           Confidence: exact market de-vigged.
+BIGGEST RISK  de-vig method: changing it moves EV by 0.8 points (50.3% to
+           50.6% probability).
+CASE AGAINST
+  - Offer is capped at £25: expected profit is only £2.87 on £20.00.
+==============================================================================
+Logged as B0001 -> logs/examples.csv
+
+==============================================================================
+BET B0002  Arsenal v Chelsea
+Offer      Smarkets: "Chelsea to win" @ 4.2  (max stake £25)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Arsenal v Chelsea [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Chelsea win: Chelsea score more goals than Arsenal after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+
+REFERENCE
+  Arsenal v Chelsea: Sharp book (illustrative) @ Sun 13 Dec 2026 15:05 GMT (15 min old)
+    1X2: home 1.95  draw 3.8  away 4.1  (overround +2.0%) -> fair [power] home
+      50.6%  draw 25.6%  away 23.7%
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              23.73%       23.73%
+  Fair odds                  4.21         4.21
+  Break-even odds            4.28         4.28   (EV = 0 after 2% commission)
+  EV at 4.2                -1.84%       -1.84%   (threshold 2%, single market)
+  Min odds to BET                         4.37
+  Stake                  0
+------------------------------------------------------------------------------
+DECISION   NO BET    Confidence: HIGH
+           EV -1.8% (conservative) is below the 2% threshold.
+           Confidence: exact market de-vigged.
+BIGGEST RISK  de-vig method: changing it moves EV by 0.8 points (23.7% to
+           23.9% probability).
+CASE AGAINST
+  - EV -1.8% (conservative) is below the 2% threshold.
+==============================================================================
+Logged as B0002 -> logs/examples.csv
+
+
+$ python -m pricer price examples/02_combo_win_and_over.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0003  Arsenal v Chelsea
+Offer      Matchbook: "Arsenal to win and over 2.5 goals" @ 3.4  (max stake £20)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Arsenal v Chelsea [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Arsenal win: Arsenal score more goals than Chelsea after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+  2. Over 2.5 goals: 3+ goals in total after 90 minutes plus stoppage time
+     (extra time and penalties don't count). Own goals count.
+     -> Arsenal v Chelsea: legs are in the same match, so they're correlated
+     and are never multiplied together.
+
+REFERENCE
+  Arsenal v Chelsea: Sharp book (illustrative) @ Sun 13 Dec 2026 15:05 GMT (15 min old)
+    1X2: home 1.95  draw 3.8  away 4.1  (overround +2.0%) -> fair [power] home
+      50.6%  draw 25.6%  away 23.7%
+    O/U 2.5: over 1.87  under 2.03  (overround +2.7%) -> fair [power] over
+      52.1%  under 47.9%
+    Dixon-Coles: home goals 1.68, away goals 1.08, rho -0.063 (fitted, but
+      WEAKLY: without BTTS it rests mostly on the draw price)
+    Fit to market: max error 0.00pp  [1X2 home 50.6% v 50.6%]  [1X2 draw 25.6%
+      v 25.6%]  [1X2 away 23.7% v 23.7%]  [O/U 2.5 over 52.1% v 52.1%]
+    Uncertainty: 9 scenarios (de-vig method x rho -0.10 to -0.05) fit the
+      market within 1.0pp: joint p 31.49% to 32.05%; 15 fits ruled out by the
+      prices
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              31.81%       31.49%
+  Fair odds                  3.14         3.18
+  Break-even odds            3.19         3.22   (EV = 0 after 2% commission)
+  EV at 3.4                +6.64%       +5.54%   (threshold 5%, modelled/combo)
+  Min odds to BET                         3.38
+  Stake                  0.59% of bankroll -> £5.89
+      (0.25 Kelly = 0.59% of bankroll)
+------------------------------------------------------------------------------
+DECISION   BET    Confidence: MEDIUM
+           Conservative EV +5.5% clears the 5% threshold.
+           Confidence: relies on the Dixon-Coles model.
+BIGGEST RISK  Dixon-Coles rho: changing it moves EV by 1.0 points (31.5% to
+           32.0% probability).
+CASE AGAINST
+  - Arsenal v Chelsea: rho is weakly identified (no BTTS reference). Add BTTS
+    prices to pin it down.
+  - Thin cushion: probability only needs to be 0.16pp lower for this to fail
+    the threshold.
+  - Arsenal v Chelsea: multiplying the legs would give 26.4% (fair 3.79) v
+    joint 31.8%. The legs are positively correlated, so multiplying is wrong.
+  - Offer is capped at £20: expected profit is only £0.33 on £5.89.
+==============================================================================
+Logged as B0003 -> logs/examples.csv
+
+==============================================================================
+BET B0004  Arsenal v Chelsea
+Offer      Smarkets: "Arsenal to win and over 2.5 goals" @ 3.35  (max stake £20)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Arsenal v Chelsea [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Arsenal win: Arsenal score more goals than Chelsea after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+  2. Over 2.5 goals: 3+ goals in total after 90 minutes plus stoppage time
+     (extra time and penalties don't count). Own goals count.
+     -> Arsenal v Chelsea: legs are in the same match, so they're correlated
+     and are never multiplied together.
+
+REFERENCE
+  Arsenal v Chelsea: Sharp book (illustrative) @ Sun 13 Dec 2026 15:05 GMT (15 min old)
+    1X2: home 1.95  draw 3.8  away 4.1  (overround +2.0%) -> fair [power] home
+      50.6%  draw 25.6%  away 23.7%
+    O/U 2.5: over 1.87  under 2.03  (overround +2.7%) -> fair [power] over
+      52.1%  under 47.9%
+    Dixon-Coles: home goals 1.68, away goals 1.08, rho -0.063 (fitted, but
+      WEAKLY: without BTTS it rests mostly on the draw price)
+    Fit to market: max error 0.00pp  [1X2 home 50.6% v 50.6%]  [1X2 draw 25.6%
+      v 25.6%]  [1X2 away 23.7% v 23.7%]  [O/U 2.5 over 52.1% v 52.1%]
+    Uncertainty: 9 scenarios (de-vig method x rho -0.10 to -0.05) fit the
+      market within 1.0pp: joint p 31.49% to 32.05%; 15 fits ruled out by the
+      prices
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              31.81%       31.49%
+  Fair odds                  3.14         3.18
+  Break-even odds            3.19         3.22   (EV = 0 after 2% commission)
+  EV at 3.35               +5.08%       +4.00%   (threshold 5%, modelled/combo)
+  Min odds to BET                         3.38
+  Stake                  0
+------------------------------------------------------------------------------
+DECISION   NO BET    Confidence: MEDIUM
+           Central EV +5.1% passes, but conservative EV +4.0% doesn't clear
+           5%. The edge depends on model choices.
+           Confidence: relies on the Dixon-Coles model.
+BIGGEST RISK  Dixon-Coles rho: changing it moves EV by 1.0 points (31.5% to
+           32.0% probability).
+CASE AGAINST
+  - Central EV +5.1% passes, but conservative EV +4.0% doesn't clear 5%. The
+    edge depends on model choices.
+  - Arsenal v Chelsea: rho is weakly identified (no BTTS reference). Add BTTS
+    prices to pin it down.
+  - Passes on the central estimate only; the conservative estimate fails.
+  - Arsenal v Chelsea: multiplying the legs would give 26.4% (fair 3.79) v
+    joint 31.8%. The legs are positively correlated, so multiplying is wrong.
+==============================================================================
+Logged as B0004 -> logs/examples.csv
+
+
+$ python -m pricer price examples/03_combo_win_and_btts.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0005  Liverpool v Aston Villa
+Offer      Smarkets: "Liverpool to win and both teams to score" @ 3.75  (max stake £10)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Liverpool v Aston Villa [Premier League]: Sun 13 Dec 2026 20:00 GMT (4.7h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Liverpool win: Liverpool score more goals than Aston Villa after 90
+     minutes plus stoppage time (extra time and penalties don't count).
+  2. Both teams to score: Both Liverpool and Aston Villa score at least once
+     after 90 minutes plus stoppage time (extra time and penalties don't
+     count). Own goals count for the team credited.
+     -> Liverpool v Aston Villa: legs are in the same match, so they're
+     correlated and are never multiplied together.
+
+REFERENCE
+  Liverpool v Aston Villa: Sharp book (illustrative) @ Sun 13 Dec 2026 15:10 GMT (10 min old)
+    1X2: home 1.68  draw 4.3  away 5.1  (overround +2.4%) -> fair [power] home
+      58.8%  draw 22.4%  away 18.8%
+    O/U 2.5: over 1.66  under 2.36  (overround +2.6%) -> fair [power] over
+      59.0%  under 41.0%
+    O/U 3.5: over 2.62  under 1.53  (overround +3.5%) -> fair [power] over
+      36.2%  under 63.8%
+    BTTS: yes 1.72  no 2.18  (overround +4.0%) -> fair [power] yes 56.3%  no
+      43.7%
+    Dixon-Coles: home goals 2.00, away goals 1.05, rho -0.050 (fitted; BTTS
+      prices pin it down)
+    Fit to market: max error 0.39pp  [1X2 home 58.9% v 58.8%]  [1X2 draw 22.3%
+      v 22.4%]  [1X2 away 18.8% v 18.8%]  [O/U 2.5 over 58.7% v 59.0%]  [O/U
+      3.5 over 36.3% v 36.2%]  [BTTS yes 56.6% v 56.3%]
+    Uncertainty: 10 scenarios (de-vig method x rho -0.10 to -0.05) fit the
+      market within 1.0pp: joint p 28.93% to 29.13%; 14 fits ruled out by the
+      prices
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              29.05%       28.93%
+  Fair odds                  3.44         3.46
+  Break-even odds            3.49         3.51   (EV = 0 after 2% commission)
+  EV at 3.75               +7.34%       +6.88%   (threshold 5%, modelled/combo)
+  Min odds to BET                         3.68
+  Stake                  0.64% of bankroll -> £6.38
+      (0.25 Kelly = 0.64% of bankroll)
+------------------------------------------------------------------------------
+DECISION   BET    Confidence: MEDIUM
+           Conservative EV +6.9% clears the 5% threshold.
+           Confidence: relies on the Dixon-Coles model.
+BIGGEST RISK  Price movement: the sharp price can move before you place. The
+           edge is gone if the fair probability falls 0.5pp (fair odds out to
+           3.68+ would make the offer just break even against the threshold).
+CASE AGAINST
+  - Thin cushion: probability only needs to be 0.51pp lower for this to fail
+    the threshold.
+  - Liverpool v Aston Villa: multiplying the legs would give 33.3% (fair 3.00)
+    v joint 29.0%. The legs are negatively correlated, so multiplying is
+    wrong.
+  - Offer is capped at £10: expected profit is only £0.44 on £6.38.
+==============================================================================
+Logged as B0005 -> logs/examples.csv
+
+
+$ python -m pricer price examples/04a_player_no_reference.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0006  Arsenal v Chelsea
+Offer      Matchbook: "Saka to score and Arsenal to win" @ 4.5  (max stake £10)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Arsenal v Chelsea [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Saka to score: Saka (Arsenal) scores at least once after 90 minutes plus
+     stoppage time (extra time and penalties don't count). Own goals usually
+     don't count. CHECK: what happens if Saka doesn't start or doesn't play
+     (void leg, void bet, or loser)?
+  2. Arsenal win: Arsenal score more goals than Chelsea after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+     -> Arsenal v Chelsea: legs are in the same match, so they're correlated
+     and are never multiplied together.
+
+------------------------------------------------------------------------------
+DECISION   CANNOT PRICE
+  - Saka to score: no reference price for this player. Player legs need one.
+==============================================================================
+Logged as B0006 -> logs/examples.csv
+
+
+$ python -m pricer price examples/04b_player_with_exchange_reference.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0007  Arsenal v Chelsea
+Offer      Matchbook: "Saka to score and Arsenal to win" @ 4.5  (max stake £10)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Arsenal v Chelsea [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Saka to score: Saka (Arsenal) scores at least once after 90 minutes plus
+     stoppage time (extra time and penalties don't count). Own goals usually
+     don't count. CHECK: what happens if Saka doesn't start or doesn't play
+     (void leg, void bet, or loser)?
+  2. Arsenal win: Arsenal score more goals than Chelsea after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+     -> Arsenal v Chelsea: legs are in the same match, so they're correlated
+     and are never multiplied together.
+
+REFERENCE
+  Arsenal v Chelsea: Sharp book 1X2/OU + exchange player market (illustrative) @ Sun 13 Dec 2026 15:05 GMT (15 min old)
+    1X2: home 1.95  draw 3.8  away 4.1  (overround +2.0%) -> fair [power] home
+      50.6%  draw 25.6%  away 23.7%
+    O/U 2.5: over 1.87  under 2.03  (overround +2.7%) -> fair [power] over
+      52.1%  under 47.9%
+    Saka to score: yes 2.86/2.96  (exchange-binary) -> fair [mid] yes 34.4%
+    Dixon-Coles: home goals 1.68, away goals 1.08, rho -0.063 (fitted, but
+      WEAKLY: without BTTS it rests mostly on the draw price)
+    Fit to market: max error 0.00pp  [1X2 home 50.6% v 50.6%]  [1X2 draw 25.6%
+      v 25.6%]  [1X2 away 23.7% v 23.7%]  [O/U 2.5 over 52.1% v 52.1%]
+    Uncertainty: 27 scenarios (de-vig method x rho -0.10 to -0.05 x player
+      price) fit the market within 1.0pp: joint p 24.12% to 25.10%; 15 fits
+      ruled out by the prices
+    Player: anytime price converted to the player's share of team goals; each
+      team goal is assumed to be theirs with that probability, independently
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              24.68%       24.12%
+  Fair odds                  4.05         4.15
+  Break-even odds            4.11         4.21   (EV = 0 after 2% commission)
+  EV at 4.5                +9.32%       +6.84%   (threshold 5%, modelled/combo)
+  Min odds to BET                         4.42
+  Stake                  0.50% of bankroll -> £4.98
+      (0.25 Kelly = 0.50% of bankroll)
+------------------------------------------------------------------------------
+DECISION   BET    Confidence: LOW
+           Conservative EV +6.8% clears the 5% threshold.
+           Confidence: relies on the Dixon-Coles model; player goal-share
+           model.
+BIGGEST RISK  Player assumptions: the goal-share model (goals assumed
+           independent, no allowance for minutes) and the non-starter rule. If
+           the player is benched, does the bet void or lose?
+CASE AGAINST
+  - Arsenal v Chelsea: rho is weakly identified (no BTTS reference). Add BTTS
+    prices to pin it down.
+  - Confidence lowered: player goal-share model.
+  - Thin cushion: probability only needs to be 0.41pp lower for this to fail
+    the threshold.
+  - Arsenal v Chelsea: multiplying the legs would give 17.4% (fair 5.75) v
+    joint 24.7%. The legs are positively correlated, so multiplying is wrong.
+  - Offer is capped at £10: expected profit is only £0.34 on £4.98.
+==============================================================================
+Logged as B0007 -> logs/examples.csv
+
+
+$ python -m pricer price examples/05a_corners_combo.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0008  Man City v Brentford
+Offer      Smarkets: "Man City to win and over 9.5 corners" @ 2.6
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Man City v Brentford [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Man City win: Man City score more goals than Brentford after 90 minutes
+     plus stoppage time (extra time and penalties don't count).
+  2. Total corners 9.5: over: Settles under the bookmaker's own rules for this
+     market. CHECK what counts (90 mins only? which events?).
+     -> Man City v Brentford: legs are in the same match, so they're
+     correlated and are never multiplied together.
+
+------------------------------------------------------------------------------
+DECISION   CANNOT PRICE
+  - Man City v Brentford: 'Total corners 9.5: over' is combined with other
+    legs in the same match. Corners/cards are correlated with the scoreline
+    and there's no joint model, so it can't be priced (and multiplying the two
+    prices would be wrong).
+==============================================================================
+Logged as B0008 -> logs/examples.csv
+
+
+$ python -m pricer price examples/05b_corners_single.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0009  Man City v Brentford
+Offer      Smarkets: "Over 9.5 corners in Man City v Brentford" @ 1.9
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Man City v Brentford [Premier League]: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Total corners 9.5: over: Settles under the bookmaker's own rules for this
+     market. CHECK what counts (90 mins only? which events?).
+
+REFERENCE
+  Man City v Brentford: Sharp book (illustrative) @ Sun 13 Dec 2026 15:00 GMT (20 min old)
+    Total corners 9.5: over 1.72  under 2.12  (overround +5.3%) -> fair
+      [power] over 55.6%  under 44.4%
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              55.63%       55.21%
+  Fair odds                  1.80         1.81
+  Break-even odds            1.81         1.83   (EV = 0 after 2% commission)
+  EV at 1.9                +4.69%       +3.90%   (threshold 2%, single market)
+  Min odds to BET                         1.86
+  Stake                  1.11% of bankroll -> £11.06
+      (0.25 Kelly = 1.11% of bankroll)
+------------------------------------------------------------------------------
+DECISION   BET    Confidence: MEDIUM
+           Conservative EV +3.9% clears the 2% threshold.
+           Confidence: exact market de-vigged; reference margin above 5%: not
+           a sharp book.
+BIGGEST RISK  Reference quality: margin of 5.3% means this isn't a sharp
+           price, so removing the margin doesn't give a reliable fair value.
+           Find a sharper reference.
+CASE AGAINST
+  - Confidence lowered: reference margin above 5%: not a sharp book.
+==============================================================================
+Logged as B0009 -> logs/examples.csv
+
+
+$ python -m pricer price examples/06_stale_reference.toml --asof 2026-12-13T16:35:00Z --bankroll 1000
+
+==============================================================================
+BET B0010  Arsenal v Chelsea
+Offer      Matchbook: "Arsenal to win and over 2.5 goals" @ 3.4  (max stake £20)
+Priced at  Sun 13 Dec 2026 16:35 GMT
+Kick-off   Arsenal v Chelsea [Premier League]: Sun 13 Dec 2026 17:30 GMT (0.9h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Arsenal win: Arsenal score more goals than Chelsea after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+  2. Over 2.5 goals: 3+ goals in total after 90 minutes plus stoppage time
+     (extra time and penalties don't count). Own goals count.
+     -> Arsenal v Chelsea: legs are in the same match, so they're correlated
+     and are never multiplied together.
+
+REFERENCE
+  Arsenal v Chelsea: Sharp book (illustrative) @ Sun 13 Dec 2026 16:25 GMT (10 min old)
+    1X2: home 1.95  draw 3.8  away 4.1  (overround +2.0%) -> fair [power] home
+      50.6%  draw 25.6%  away 23.7%
+    O/U 2.5: over 1.87  under 2.03  (overround +2.7%) -> fair [power] over
+      52.1%  under 47.9%
+    Dixon-Coles: home goals 1.68, away goals 1.08, rho -0.063 (fitted, but
+      WEAKLY: without BTTS it rests mostly on the draw price)
+    Fit to market: max error 0.00pp  [1X2 home 50.6% v 50.6%]  [1X2 draw 25.6%
+      v 25.6%]  [1X2 away 23.7% v 23.7%]  [O/U 2.5 over 52.1% v 52.1%]
+    Uncertainty: 9 scenarios (de-vig method x rho -0.10 to -0.05) fit the
+      market within 1.0pp: joint p 31.49% to 32.05%; 15 fits ruled out by the
+      prices
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              31.81%       31.49%
+  Fair odds                  3.14         3.18
+  Break-even odds            3.19         3.22   (EV = 0 after 2% commission)
+  EV at 3.4                +6.64%       +5.54%   (threshold 5%, modelled/combo)
+  Min odds to BET                         3.38
+  Stake                  0
+------------------------------------------------------------------------------
+DECISION   STALE    Confidence: LOW
+           Reference price too old to trust. Refresh it and re-run.
+           Confidence: relies on the Dixon-Coles model; stale reference.
+BIGGEST RISK  Stale price: Arsenal v Chelsea: team news (~60 min before KO)
+           has come out since the reference was taken. Refresh it.
+CASE AGAINST
+  - Arsenal v Chelsea: team news (~60 min before KO) has come out since the
+    reference was taken. Refresh it.
+  - Arsenal v Chelsea: rho is weakly identified (no BTTS reference). Add BTTS
+    prices to pin it down.
+  - Arsenal v Chelsea: multiplying the legs would give 26.4% (fair 3.79) v
+    joint 31.8%. The legs are positively correlated, so multiplying is wrong.
+==============================================================================
+Logged as B0010 -> logs/examples.csv
+
+
+$ python -m pricer price examples/07_multi_match_treble.toml --asof 2026-12-13T15:20:00Z --bankroll 1000
+
+==============================================================================
+BET B0011  Arsenal v Chelsea + Liverpool v Aston Villa + Man City v Brentford
+Offer      Smarkets: "Arsenal, Liverpool and Man City all to win" @ 4.5  (max stake £10)
+Priced at  Sun 13 Dec 2026 15:20 GMT
+Kick-off   Arsenal v Chelsea: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+Kick-off   Liverpool v Aston Villa: Sun 13 Dec 2026 20:00 GMT (4.7h away)
+Kick-off   Man City v Brentford: Sun 13 Dec 2026 17:30 GMT (2.2h away)
+------------------------------------------------------------------------------
+LEGS & SETTLEMENT
+  1. Arsenal win: Arsenal score more goals than Chelsea after 90 minutes plus
+     stoppage time (extra time and penalties don't count).
+  2. Liverpool win: Liverpool score more goals than Aston Villa after 90
+     minutes plus stoppage time (extra time and penalties don't count).
+  3. Man City win: Man City score more goals than Brentford after 90 minutes
+     plus stoppage time (extra time and penalties don't count).
+     -> Different matches: treated as independent, so their probabilities
+     multiply.
+
+REFERENCE
+  Arsenal v Chelsea: Sharp book (illustrative) @ Sun 13 Dec 2026 15:05 GMT (15 min old)
+    1X2: home 1.95  draw 3.8  away 4.1  (overround +2.0%) -> fair [power] home
+      50.6%  draw 25.6%  away 23.7%
+  Liverpool v Aston Villa: Sharp book (illustrative) @ Sun 13 Dec 2026 15:10 GMT (10 min old)
+    1X2: home 1.68  draw 4.3  away 5.1  (overround +2.4%) -> fair [power] home
+      58.8%  draw 22.4%  away 18.8%
+  Man City v Brentford: Sharp book (illustrative) @ Sun 13 Dec 2026 15:00 GMT (20 min old)
+    1X2: home 1.3  draw 6.25  away 10.5  (overround +2.4%) -> fair [power]
+      home 76.2%  draw 15.0%  away 8.8%
+------------------------------------------------------------------------------
+PRICE                    central     conservative
+  Probability              22.67%       21.95%
+  Fair odds                  4.41         4.56
+  Break-even odds            4.48         4.63   (EV = 0 after 2% commission)
+  EV at 4.5                +0.43%       -2.77%   (threshold 5%, modelled/combo)
+  Min odds to BET                         4.86
+  Stake                  0
+------------------------------------------------------------------------------
+DECISION   NO BET    Confidence: MEDIUM
+           EV -2.8% (conservative) is below the 5% threshold.
+           Confidence: 3-match combination.
+BIGGEST RISK  de-vig method: changing it moves EV by 3.2 points (21.9% to
+           22.7% probability).
+CASE AGAINST
+  - EV -2.8% (conservative) is below the 5% threshold.
+  - Multi-match: assumes results are independent, and margin-removal errors
+    compound across legs.
+==============================================================================
+Logged as B0011 -> logs/examples.csv
+
+
+--- after the match: record closing fair odds and the result ---
+
+$ python -m pricer settle B0001 --closing-fair-odds 1.92 --result won
+
+B0001 Arsenal v Chelsea @ 2.3: closing fair 1.920, CLV-EV 18.44%, result won, P&L 25.48
+
+$ python -m pricer settle B0002 --closing-fair-odds 4.40
+
+B0002 Arsenal v Chelsea @ 4.2: closing fair 4.400, CLV-EV -6.00%, result -, P&L -
+
+$ python -m pricer settle B0003 --closing-file examples/02_closing.toml --result lost
+
+Closing fair odds from examples/02_closing.toml: 2.960
+B0003 Arsenal v Chelsea @ 3.4: closing fair 2.960, CLV-EV 13.24%, result lost, P&L -5.89
+
+$ python -m pricer summary
+
+Log: logs/examples.csv
+Evaluated: BET 5, CANNOT PRICE 2, NO BET 3, STALE 1
+Settled bets: 2  staked 25.89  P&L +19.59  (expected at entry +3.19)  ROI +75.7%
+Avg CLV-EV on BETs: +15.84% over 2  (the number that matters)
+Avg CLV-EV on NO BETs: -6.00% over 1  (if this is high, the filter is too strict)
